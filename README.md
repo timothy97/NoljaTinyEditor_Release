@@ -22,6 +22,15 @@
 ### Hex 편집기 · 데이터 인스펙터 · PE 구조체 오버레이
 ![Hex 보기와 PE 구조체 인스펙터](docs/screenshots/hex_inspector.jpg)
 
+### JSON 분할 보기 · 트리 탐색
+![JSON 분할 보기와 트리 탐색](docs/screenshots/json_tree.jpg)
+
+### 이미지 뷰어 (다크 모드 · 줌 · 체커보드)
+![이미지 뷰어 다크 모드](docs/screenshots/image_viewer.jpg)
+
+### SVG 소스 편집 · 실시간 벡터 미리보기
+![SVG 분할 보기와 벡터 미리보기](docs/screenshots/svg_viewer.jpg)
+
 캡처에 사용한 [Markdown 예제](https://github.com/timothy97/NoljaTinyEditor/blob/79fdb38/docs/markdown-demo.md)를 직접 열어 기능을 살펴볼 수 있습니다.
 
 ---
@@ -64,6 +73,11 @@
 확장자에 맞춰 키워드, 문자열, 주석 등을 강조해 소스와 설정 파일의 구조를 읽기 쉽게 표시합니다. 지원 언어에는 **C, C++, C#, Java, Python, JavaScript, TypeScript, Go, Rust, PowerShell, Shell, Batch, SQL**과 **HTML, XML, CSS, JSON, YAML, INI/TOML** 등이 포함됩니다. Markdown의 코드 블록에도 언어별 강조가 적용됩니다.
 
 `Ctrl+Shift+B`로 JSON, XML, HTML, CSS와 중괄호 기반 코드를 정리할 수 있습니다. 찾기·바꾸기, 정규식 검색, 줄 이동, 블록 선택과 다중 탭을 함께 사용해 소스와 로그를 살펴볼 수 있습니다.
+
+## JSON 트리 · 이미지 & SVG 뷰어
+
+- **JSON 트리 보기**: `.json` 파일을 열면 분할 보기에서 원본과 함께 **접기/펼치기 가능한 트리 뷰**, 노드 수 표시, **JSONPath / 값 복사**를 제공합니다.
+- **이미지 · SVG 뷰어**: `PNG`, `JPEG`, `BMP`, `GIF`, `WebP` 이미지와 `SVG` 벡터 그래픽을 줌(`Fit` / `1:1` / 확대·축소) 및 **투명 체커보드 배경** 토글과 함께 바로 확인할 수 있으며, `.svg`는 소스 편집과 실시간 벡터 미리보기를 동시에 지원합니다.
 
 ## Hex 뷰어 · 편집기와 바이너리 분석
 
