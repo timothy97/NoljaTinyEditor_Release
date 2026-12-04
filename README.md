@@ -52,7 +52,7 @@
 
 ## 다중 탭과 작업 공간
 
-- **멀티 탭**: Markdown, 소스 코드, 로그와 바이너리 파일을 함께 열고 `Ctrl+Tab` / `Ctrl+Shift+Tab`으로 이동합니다. 닫은 탭은 `Ctrl+Shift+T`로 다시 열 수 있습니다.
+- **멀티 탭**: Markdown, 소스 코드, 로그와 바이너리 파일을 함께 열고 `Ctrl+Tab` / `Ctrl+Shift+Tab`으로 이동하거나 **탭 헤더를 드래그 앤 드롭**해 순서를 바꿀 수 있습니다. 닫은 탭은 `Ctrl+Shift+T`로 다시 열 수 있습니다.
 - **Hot Exit (세션 자동 복원)**: 저장하지 않은 편집 내용과 열린 탭·창 위치를 종료 시 자동 저장하고 재실행 시 복원
 - **파일 탐색**: 파일 드래그 앤 드롭, 최근 파일 목록, 탭 툴팁과 폴더 트리를 지원합니다. 폴더 탐색기에는 Markdown 파일 필터가 있습니다.
 - **대용량 파일 열람**: 일반 문서는 Gap Buffer를 사용하고 대용량 파일은 메모리 매핑(MMAP)으로 읽습니다. MMAP으로 열린 파일은 읽기 전용입니다.
@@ -79,7 +79,7 @@
 - **실시간 로그 테일 (`Ctrl+Shift+L`)**: 파일 변경을 실시간 감시하며 끝부분 자동 추적
 
 ## 테마 · 다국어 · 업데이트
-- **라이트 / 다크 모드 & 커스텀 타이틀바**: 고해상도 DPI 스케일링, 한국어(`lang\ko.ini`)/영어 UI 지원
+- **라이트 / 다크 모드 & 커스텀 타이틀바**: 고해상도 DPI 스케일링, 다크 테마 팝업 메뉴, 한국어(`lang\ko.ini`)/영어 UI 및 한글 IME 조합 중 인라인 표시 지원
 - **비강제 자동 업데이트 확인**: 실행 시 GitHub Releases(`NoljaTinyEditor_Release`)를 조용히 확인하며, 새 버전이 있을 때만 타이틀바에 알림 버튼을 표시하고 사용자가 직접 실행할 때 SHA-256·PE 헤더 검증 후 안전하게 교체 및 재시작
 
 ---
@@ -107,13 +107,14 @@
 단독 파일 뷰어(Total Commander Lister 대용)나 읽기 전용 열기를 위한 실행 파라미터를 지원합니다.
 
 ```bat
-NoljaTinyEditor.exe --single --readonly "D:\path\to\file.txt"
-NoljaTinyEditor.exe -rs "D:\path\to\file.txt"
+NoljaTinyEditor.exe --single --readonly --esc-exit "D:\path\to\file.txt"
+NoljaTinyEditor.exe -rse "D:\path\to\file.txt"
 ```
 
 - **읽기 전용 (`-r`, `/r`, `-ro`, `--readonly`)**: 문서를 읽기 전용으로 엽니다. (`Ctrl+Shift+R` 또는 상태 표시줄 `[읽기전용]` 버튼으로 해제 가능)
 - **단독 파일 모드 (`-s`, `/s`, `--single`, `--no-tabs`)**: 탭 막대와 세션 복원을 끄고 파일 하나만 엽니다. (파일명은 제목 표시줄에 표시)
-- **조합 (`-rs`, `/rs`)**: 읽기 전용 + 단독 파일 모드를 함께 적용합니다.
+- **ESC 키로 종료 (`-e`, `/e`, `-esc`, `--esc`, `--esc-exit`)**: `ESC` 키를 눌러 프로그램을 바로 종료합니다. (찾기 막대·모달·IME 조합 중에는 먼저 닫힘)
+- **조합 (`-rs`, `-re`, `-se`, `-rse` 등)**: 읽기 전용(`r`), 단독 파일(`s`), ESC 종료(`e`) 옵션을 순서 무관하게 함께 조합합니다.
 
 자세한 옵션 목록과 Total Commander 연동 방법은 [명령줄 실행 파라미터 문서](docs/cli-parameters.md)를 참고하세요.
 
