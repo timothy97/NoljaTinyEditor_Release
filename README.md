@@ -2,56 +2,83 @@
 
 외부 런타임(.NET, Electron, CRT 등) 없이 **Win32 API와 C**로 제작된 Windows용 **텍스트 · Markdown · 코드 · Hex 에디터**입니다.
 
+하나의 가벼운 도구에서 Markdown 문서 작성, 여러 언어의 소스 편집, 로그 확인, 바이너리 분석까지 처리합니다. 멀티 탭과 세션 복원으로 서로 다른 파일을 오가며 작업할 수 있습니다.
+
 > **실행 파일 다운로드**: [NoljaTinyEditor_Release (GitHub Releases)](https://github.com/timothy97/NoljaTinyEditor_Release/releases/latest)
 
 ---
 
 ## 화면 미리보기
 
-### Markdown 실시간 분할 미리보기 (다크 모드)
-![Markdown 분할 미리보기](docs/screenshots/md_split_dark.png)
+### Markdown 편집 · 실시간 미리보기 · 목차
+![Markdown 분할 보기와 목차](https://github.com/timothy97/NoljaTinyEditor/blob/79fdb38/docs/screenshots/markdown_split_outline.jpg)
 
-### 코드 구문 강조 & 다중 탭 (라이트 모드)
-![코드 구문 강조](docs/screenshots/code_light.png)
+### Markdown 미리보기 전용 (다크 모드)
+![Markdown 다크 미리보기](https://github.com/timothy97/NoljaTinyEditor/blob/79fdb38/docs/screenshots/markdown_preview_dark.jpg)
 
-### Hex 뷰어 / 편집기 · 데이터 인스펙터 · PE 구조체 오버레이
-![Hex 뷰어 및 구조체 인스펙터](docs/screenshots/hex_inspector_dark.png)
+### 코드 구문 강조와 다중 탭
+![C 코드 구문 강조와 다중 탭](https://github.com/timothy97/NoljaTinyEditor/blob/79fdb38/docs/screenshots/code_tabs.jpg)
+
+### Hex 편집기 · 데이터 인스펙터 · PE 구조체 오버레이
+![Hex 보기와 PE 구조체 인스펙터](https://github.com/timothy97/NoljaTinyEditor/blob/79fdb38/docs/screenshots/hex_inspector.jpg)
+
+캡처에 사용한 [Markdown 예제](https://github.com/timothy97/NoljaTinyEditor/blob/79fdb38/docs/markdown-demo.md)를 직접 열어 기능을 살펴볼 수 있습니다.
 
 ---
 
-## 주요 기능
+## Markdown 편집과 미리보기
 
-### 1. 초고속 편집 및 다중 탭 워크플로우
-- **Gap Buffer + 대용량 메모리 매핑(MMAP)**: 일반 문서는 물론 수백 MB 이상의 대용량 텍스트/바이너리 파일도 빠르게 열람
-- **멀티 탭 & 닫은 탭 다시 열기 (`Ctrl+Shift+T`)**: 드래그 앤 드롭, 최근 열어 본 파일(MRU), 탭 툴팁 지원
+`.md` 문서를 열면 상단 서식 도구 모음에서 **텍스트**, **분할**, **미리보기**를 선택할 수 있습니다. 분할 보기에서는 왼쪽에서 원본을 편집하고 오른쪽에서 결과를 확인하며, 스크롤 위치가 양방향으로 동기화됩니다. `Ctrl+Shift+V`로 보기 모드를 순환합니다.
+
+- **문서 구성**: 제목, 인용문, 목록, 체크리스트, 표, 구분선, 코드 블록과 이미지, 링크 및 문서 내 앵커를 미리 봅니다. 링크 참조와 각주도 사용할 수 있습니다.
+- **코드 블록**: 언어별 구문 강조와 복사 버튼을 제공하며, 긴 코드는 줄바꿈 또는 가로 스크롤로 볼 수 있습니다.
+- **수식과 다이어그램**: 인라인·블록 수식과 일부 Mermaid 흐름도·시퀀스 다이어그램을 기본 미리보기에서 표시합니다. `웹뷰` 명령으로 브라우저 렌더링을 열 수도 있습니다. 기본 렌더러의 문법 지원 범위는 제한적입니다.
+- **목차와 탐색**: 목차 패널에서 제목을 선택해 이동하거나 제목 검색 창에서 원하는 위치를 찾습니다. 폴더 탐색기는 작업 폴더와 Markdown 파일 필터를 제공합니다.
+- **편집 명령**: 굵게, 기울임, 링크와 코드 서식을 단축키나 서식 메뉴에서 적용합니다. `정렬`은 Markdown 표와 목록, 코드 블록 등의 형식을 정리합니다.
+- **공유와 출력**: 도구 모음 또는 파일 메뉴에서 HTML·PDF로 내보내거나 인쇄합니다. PDF 출력은 Windows의 **Microsoft Print to PDF** 프린터를 사용합니다. HTML에서 KaTeX와 Mermaid를 불러오는 경우 인터넷 연결이 필요합니다.
+
+### Markdown 단축키
+
+| 기능 | 단축키 |
+| :--- | :--- |
+| 텍스트 / 분할 / 미리보기 전환 | `Ctrl+Shift+V` |
+| 굵게 / 기울임 / 링크 / 코드 | `Ctrl+B` / `Ctrl+I` / `Ctrl+K` / `Ctrl+Shift+C` |
+| Markdown 정리 | `Ctrl+Shift+B` |
+| 목차 패널 / 제목으로 이동 | `Ctrl+Shift+E` / `Ctrl+Shift+O` |
+| 폴더 탐색기 / 웹뷰 | `Ctrl+Shift+D` / `Ctrl+Shift+M` |
+| 인쇄 | `Ctrl+P` |
+
+---
+
+## 다중 탭과 작업 공간
+
+- **멀티 탭**: Markdown, 소스 코드, 로그와 바이너리 파일을 함께 열고 `Ctrl+Tab` / `Ctrl+Shift+Tab`으로 이동합니다. 닫은 탭은 `Ctrl+Shift+T`로 다시 열 수 있습니다.
 - **Hot Exit (세션 자동 복원)**: 저장하지 않은 편집 내용과 열린 탭·창 위치를 종료 시 자동 저장하고 재실행 시 복원
+- **파일 탐색**: 파일 드래그 앤 드롭, 최근 파일 목록, 탭 툴팁과 폴더 트리를 지원합니다. 폴더 탐색기에는 Markdown 파일 필터가 있습니다.
+- **대용량 파일 열람**: 일반 문서는 Gap Buffer를 사용하고 대용량 파일은 메모리 매핑(MMAP)으로 읽습니다. MMAP으로 열린 파일은 읽기 전용입니다.
 - **세로(컬럼/블록) 선택 (`Alt+드래그` / `Alt+Shift+방향키`)**: 여러 줄 동시 입력 및 편집
 - **명령 팔레트 (`Ctrl+Shift+P`)**: 모든 메뉴 명령, 설정, 인코딩, Hex 구조체 프리셋을 검색하여 즉시 실행
-- **폴더 탐색기**: 폴더 트리에서 파일을 열고 Markdown 파일만 표시하도록 필터링
 
-### 2. 코드 구문 강조 및 자동 정리
-- **20개 언어 구문 강조**: C, C/C++ Header, C#, Java, Python, TypeScript, JavaScript, JSON, HTML, XML, CSS, PowerShell, SQL, YAML, Shell, Go, Rust, Batch, INI/TOML, Plain Text
-- **코드 정렬 / 정리 (`Ctrl+Shift+B`)**: JSON, XML, HTML, CSS 및 중괄호 기반 코드 포맷팅
+## 코드와 설정 파일 편집
 
-### 3. Markdown 실시간 미리보기
-- **텍스트 / 분할 / 미리보기 전용 모드 (`Ctrl+Shift+V`)**: 제목, 목록, 체크박스, 표, 코드 블록, 인라인 서식, 클릭 가능한 링크/앵커 지원
-- **양방향 스크롤 동기화** 및 별도 **Markdown 미리보기 글꼴** 설정
-- **문서 개요와 서식 도구 모음**: 제목 이동, 보기 전환, 문서 정리 및 내보내기
-- **수식과 Mermaid**: 기본 미리보기에서 수식과 일부 다이어그램 표시, 브라우저 렌더링 제공
-- **내보내기 및 인쇄**: HTML, PDF 및 프린터 출력. HTML의 수식과 Mermaid 렌더링에는 인터넷 연결이 필요할 수 있습니다.
+확장자에 맞춰 키워드, 문자열, 주석 등을 강조해 소스와 설정 파일의 구조를 읽기 쉽게 표시합니다. 지원 언어에는 **C, C++, C#, Java, Python, JavaScript, TypeScript, Go, Rust, PowerShell, Shell, Batch, SQL**과 **HTML, XML, CSS, JSON, YAML, INI/TOML** 등이 포함됩니다. Markdown의 코드 블록에도 언어별 강조가 적용됩니다.
 
-### 4. Hex 뷰어 / 편집기 & 바이너리 분석
-- **Hex 뷰어 & 편집 모드 (`Ctrl+Shift+H`)** 및 **읽기 전용 토글 (`Ctrl+Shift+R`)**
-- **Hex 데이터 인스펙터 (`Ctrl+Shift+I`)**: 커서 위치의 `Int8~64`, `UInt8~64`, `Float32/64`, `UTF-8/UTF-16` 리틀/빅 엔디안 실시간 해석
-- **구조체 오버레이**: `PE / DOS`, `ELF`, `PNG`, `ZIP` 등 내장 프리셋 및 사용자 정의 C 구조체(`uint32_t`, `char[]` 등) 필드 색상 매핑
+`Ctrl+Shift+B`로 JSON, XML, HTML, CSS와 중괄호 기반 코드를 정리할 수 있습니다. 찾기·바꾸기, 정규식 검색, 줄 이동, 블록 선택과 다중 탭을 함께 사용해 소스와 로그를 살펴볼 수 있습니다.
 
-### 5. 검색 · 인코딩 · 실시간 로그 테일
+## Hex 뷰어 · 편집기와 바이너리 분석
+
+- **바이트 보기와 편집**: `Ctrl+Shift+H`로 Hex 보기로 전환하고 오프셋, 바이트와 문자 표현을 함께 확인합니다. 편집 가능한 파일은 읽기 전용 상태를 `Ctrl+Shift+R`로 전환할 수 있습니다.
+- **데이터 인스펙터**: `Ctrl+Shift+I`로 커서 위치의 바이트를 부호 있는 정수·부호 없는 정수, `Float32/64`, `UTF-8/UTF-16` 등으로 해석합니다. 리틀/빅 엔디안을 선택할 수 있습니다.
+- **구조체 오버레이**: `PE / DOS`, `ELF`, `PNG`, `ZIP` 등의 프리셋이나 사용자 정의 C 스타일 구조체를 적용해 필드의 위치와 값을 색상으로 구분합니다.
+- **검색과 이동**: Hex 바이트 패턴을 검색하고, 10진수 또는 `0x` 16진수 오프셋으로 이동할 수 있습니다.
+
+## 검색 · 인코딩 · 실시간 로그
 - **찾기 / 바꾸기 (`Ctrl+F`, `Ctrl+H`)**: 대소문자 구분, 정규식(Regex), **Hex 바이트 검색** 지원
 - **줄 / 바이트 오프셋 이동 (`Ctrl+G`)**: 10진수 및 16진수(`0x...`) 오프셋 점프
 - **인코딩 & 개행 문자 전환**: `UTF-8`, `UTF-8 BOM`, `UTF-16 LE/BE`, `EUC-KR (CP949)`, `ANSI` 및 `CRLF`/`LF` 원클릭 변환
 - **실시간 로그 테일 (`Ctrl+Shift+L`)**: 파일 변경을 실시간 감시하며 끝부분 자동 추적
 
-### 6. 테마 · 다국어 · 안전한 비강제 업데이트
+## 테마 · 다국어 · 업데이트
 - **라이트 / 다크 모드 & 커스텀 타이틀바**: 고해상도 DPI 스케일링, 한국어(`lang\ko.ini`)/영어 UI 지원
 - **비강제 자동 업데이트 확인**: 실행 시 GitHub Releases(`NoljaTinyEditor_Release`)를 조용히 확인하며, 새 버전이 있을 때만 타이틀바에 알림 버튼을 표시하고 사용자가 직접 실행할 때 SHA-256·PE 헤더 검증 후 안전하게 교체 및 재시작
 
@@ -63,9 +90,11 @@
 | :--- | :--- |
 | 새 탭 / 열기 / 저장 | `Ctrl+N` / `Ctrl+O` / `Ctrl+S` |
 | 탭 닫기 / 닫은 탭 다시 열기 | `Ctrl+W` / `Ctrl+Shift+T` |
+| 다음 / 이전 탭 | `Ctrl+Tab` / `Ctrl+Shift+Tab` |
 | 찾기 / 바꾸기 / 이동 | `Ctrl+F` / `Ctrl+H` / `Ctrl+G` |
 | 명령 팔레트 | `Ctrl+Shift+P` |
 | 보기 모드 전환 (텍스트/분할/미리보기) | `Ctrl+Shift+V` |
+| Markdown 목차 / 제목 이동 | `Ctrl+Shift+E` / `Ctrl+Shift+O` |
 | 코드 정렬 / 정리 (Beautify) | `Ctrl+Shift+B` |
 | Hex 모드 / 읽기 전용 / 인스펙터 | `Ctrl+Shift+H` / `Ctrl+Shift+R` / `Ctrl+Shift+I` |
 | 실시간 로그 테일 | `Ctrl+Shift+L` |
@@ -76,9 +105,10 @@
 ## 설치 및 실행
 
 1. [최신 릴리스](https://github.com/timothy97/NoljaTinyEditor_Release/releases/latest)에서 `NoljaTinyEditor.exe`와 `ko.ini`를 다운로드합니다.
-2. 한국어 UI를 사용하려면 실행 파일과 같은 폴더 아래 `lang/ko.ini`로 파일을 배치합니다. 언어 파일이 없으면 영어 UI로 실행됩니다.
+2. 한국어 UI를 사용하려면 실행 파일과 같은 폴더 아래에 `lang` 폴더를 만들고 `ko.ini`를 넣습니다. 언어 파일이 없으면 영어 UI로 실행됩니다.
+3. 별도 설치 없이 `NoljaTinyEditor.exe`를 실행합니다.
 
-소스 코드는 [NoljaTinyEditor 저장소](https://github.com/timothy97/NoljaTinyEditor)에서 확인할 수 있습니다.
+[소스 코드 저장소](https://github.com/timothy97/NoljaTinyEditor)에서 코드와 빌드 방법을 확인할 수 있습니다.
 
 ## 빌드 방법 (Windows / MSVC)
 
