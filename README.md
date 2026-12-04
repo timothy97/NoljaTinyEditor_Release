@@ -1,8 +1,15 @@
 # NoljaTinyEditor
 
-외부 런타임(.NET, Electron, CRT 등) 없이 **Win32 API와 C**로 제작된 Windows용 **텍스트 · Markdown · 코드 · Hex 에디터**입니다.
+**단독 `.exe` 한 파일(약 650 KB) · 기본 메모리 ~5.3 MB · 설치/런타임 제로**  
+외부 런타임(.NET, Electron, CRT 등) 없이 **순수 Win32 API와 C**만으로 제작된 초경량 Windows용 **텍스트 · Markdown · 코드 · Hex · JSON · 이미지 에디터**입니다.
 
-하나의 가벼운 도구에서 Markdown 문서 작성, 여러 언어의 소스 편집, 로그 확인, 바이너리 분석까지 처리합니다. 멀티 탭과 세션 복원으로 서로 다른 파일을 오가며 작업할 수 있습니다.
+| 핵심 강점 | 상세 내용 |
+| :--- | :--- |
+| **단독 EXE 즉시 실행** | 설치 과정이나 외부 DLL(.NET, WebView, Visual C++ 재배포 패키지 등) 없이 **`NoljaTinyEditor.exe` 단일 파일만으로 즉시 실행** (한국어 UI는 선택 사항인 `lang\ko.ini`만 추가) |
+| **최소 실행 파일 크기** | `/NODEFAULTLIB`(`TINY_NO_CRT`) + `kernel32`/`user32`/`gdi32` 3개 시스템 라이브러리만 링크하여 **약 650 KB (`666,112 B`)**의 극소형 바이너리 유지 (아이콘 리소스 포함) |
+| **극강의 메모리 절약** | 기본 실행·소스 편집 시 전용 메모리(Private) **약 5.3 MB** 수준 / WinHTTP·WIC·Direct2D·IMM32 지연 로드 / 제로-핸들 GDI 렌더링 / 대용량 파일 MMAP 열람으로 RAM 점유 최소화 |
+
+하나의 가벼운 실행 파일로 Markdown 작성 및 실시간 미리보기, 다중 언어 구문 강조, JSON 트리 탐색, 이미지·SVG 뷰어, 바이너리 Hex 인스펙터까지 모두 처리합니다.
 
 > **실행 파일 다운로드**: [NoljaTinyEditor_Release (GitHub Releases)](https://github.com/timothy97/NoljaTinyEditor_Release/releases/latest)
 
