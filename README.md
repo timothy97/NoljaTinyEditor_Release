@@ -102,6 +102,23 @@
 
 ---
 
+## 명령줄 실행 파라미터 (CLI)
+
+단독 파일 뷰어(Total Commander Lister 대용)나 읽기 전용 열기를 위한 실행 파라미터를 지원합니다.
+
+```bat
+NoljaTinyEditor.exe --single --readonly "D:\path\to\file.txt"
+NoljaTinyEditor.exe -rs "D:\path\to\file.txt"
+```
+
+- **읽기 전용 (`-r`, `/r`, `-ro`, `--readonly`)**: 문서를 읽기 전용으로 엽니다. (`Ctrl+Shift+R` 또는 상태 표시줄 `[읽기전용]` 버튼으로 해제 가능)
+- **단독 파일 모드 (`-s`, `/s`, `--single`, `--no-tabs`)**: 탭 막대와 세션 복원을 끄고 파일 하나만 엽니다. (파일명은 제목 표시줄에 표시)
+- **조합 (`-rs`, `/rs`)**: 읽기 전용 + 단독 파일 모드를 함께 적용합니다.
+
+자세한 옵션 목록과 Total Commander 연동 방법은 [명령줄 실행 파라미터 문서](docs/cli-parameters.md)를 참고하세요.
+
+---
+
 ## 설치 및 실행
 
 1. [최신 릴리스](https://github.com/timothy97/NoljaTinyEditor_Release/releases/latest)에서 `NoljaTinyEditor.exe`와 `ko.ini`를 다운로드합니다.
