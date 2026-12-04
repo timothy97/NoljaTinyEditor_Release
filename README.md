@@ -11,16 +11,16 @@
 ## 화면 미리보기
 
 ### Markdown 편집 · 실시간 미리보기 · 목차
-![Markdown 분할 보기와 목차](https://raw.githubusercontent.com/timothy97/NoljaTinyEditor/79fdb38/docs/screenshots/markdown_split_outline.jpg)
+![Markdown 분할 보기와 목차](docs/screenshots/markdown_split_outline.jpg)
 
 ### Markdown 미리보기 전용 (다크 모드)
-![Markdown 다크 미리보기](https://raw.githubusercontent.com/timothy97/NoljaTinyEditor/79fdb38/docs/screenshots/markdown_preview_dark.jpg)
+![Markdown 다크 미리보기](docs/screenshots/markdown_preview_dark.jpg)
 
 ### 코드 구문 강조와 다중 탭
-![C 코드 구문 강조와 다중 탭](https://raw.githubusercontent.com/timothy97/NoljaTinyEditor/79fdb38/docs/screenshots/code_tabs.jpg)
+![C 코드 구문 강조와 다중 탭](docs/screenshots/code_tabs.jpg)
 
 ### Hex 편집기 · 데이터 인스펙터 · PE 구조체 오버레이
-![Hex 보기와 PE 구조체 인스펙터](https://raw.githubusercontent.com/timothy97/NoljaTinyEditor/79fdb38/docs/screenshots/hex_inspector.jpg)
+![Hex 보기와 PE 구조체 인스펙터](docs/screenshots/hex_inspector.jpg)
 
 캡처에 사용한 [Markdown 예제](https://github.com/timothy97/NoljaTinyEditor/blob/79fdb38/docs/markdown-demo.md)를 직접 열어 기능을 살펴볼 수 있습니다.
 
