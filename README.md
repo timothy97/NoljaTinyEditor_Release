@@ -159,6 +159,15 @@ NoljaTinyEditor.exe -rse "D:\path\to\file.txt"
 
 ---
 
+## 설치 및 실행
+
+1. [최신 릴리스](https://github.com/timothy97/NoljaTinyEditor_Release/releases/latest)에서 `NoljaTinyEditor-base.zip`(또는 `NoljaTinyEditor.exe`와 `ko.ini`)을 다운로드합니다.
+2. 한국어 UI를 사용하려면 실행 파일과 같은 폴더 아래에 `lang\ko.ini` 경로로 배치합니다. (`NoljaTinyEditor-base.zip` 압축 해제 시 자동 구성됩니다. 언어 파일이 없으면 영어 UI로 실행됩니다.)
+3. **SQLite 미리보기 팩 설치(선택 사항)**: `NoljaTinyEditor-pack-sqlite.zip`을 `NoljaTinyEditor.exe`가 있는 폴더에 압축 해제하여 `previews\sqlite\sqlite_pack.dll`과 `previews\sqlite\manifest.txt`가 놓이도록 하면 `.db`, `.sqlite`, `.sqlite3`, `.db3` 파일을 읽기 전용 테이블로 바로 미리볼 수 있습니다. (자세한 사양은 [미리보기 팩 매니페스트 문서](docs/preview-pack-manifest.md) 참고)
+4. 별도 설치 없이 `NoljaTinyEditor.exe`를 실행합니다.
+
+[소스 코드 저장소](https://github.com/timothy97/NoljaTinyEditor)에서 코드와 빌드 방법을 확인할 수 있습니다.
+
 ## 빌드 방법 (Windows / MSVC)
 
 Visual Studio Build Tools 또는 Visual Studio(C++ x64)가 설치된 환경에서 루트 디렉터리의 `build.bat`을 실행합니다.
