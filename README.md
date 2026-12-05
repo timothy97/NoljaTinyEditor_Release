@@ -33,6 +33,12 @@
 ### JSON 분할 보기 · 트리 탐색
 ![JSON 분할 보기와 트리 탐색](docs/screenshots/json_tree.jpg)
 
+### CSV 분할 보기 · 테이블 탐색 · 필터링
+![CSV 분할 보기와 테이블 미리보기](docs/screenshots/csv_preview.jpg)
+
+### 선택형 SQLite 미리보기 팩 (외부 팩 확장)
+![SQLite 데이터베이스 테이블 및 행 미리보기](docs/screenshots/sqlite_preview.jpg)
+
 ### 이미지 뷰어 (다크 모드 · 줌 · 체커보드)
 ![이미지 뷰어 다크 모드](docs/screenshots/image_viewer.jpg)
 
@@ -152,15 +158,6 @@ NoljaTinyEditor.exe -rse "D:\path\to\file.txt"
 자세한 옵션 목록과 Total Commander 연동 방법은 [명령줄 실행 파라미터 문서](docs/cli-parameters.md)를 참고하세요.
 
 ---
-
-## 설치 및 실행
-
-1. [최신 릴리스](https://github.com/timothy97/NoljaTinyEditor_Release/releases/latest)에서 `NoljaTinyEditor-base.zip`(또는 `NoljaTinyEditor.exe`와 `ko.ini`)을 다운로드합니다.
-2. 한국어 UI를 사용하려면 실행 파일과 같은 폴더 아래에 `lang\ko.ini` 경로로 배치합니다. (`NoljaTinyEditor-base.zip` 압축 해제 시 자동 구성됩니다. 언어 파일이 없으면 영어 UI로 실행됩니다.)
-3. **SQLite 미리보기 팩 설치(선택 사항)**: `NoljaTinyEditor-pack-sqlite.zip`을 `NoljaTinyEditor.exe`가 있는 폴더에 압축 해제하여 `previews\sqlite\sqlite_pack.dll`과 `previews\sqlite\manifest.txt`가 놓이도록 하면 `.db`, `.sqlite`, `.sqlite3`, `.db3` 파일을 읽기 전용 테이블로 바로 미리볼 수 있습니다. (자세한 사양은 [미리보기 팩 매니페스트 문서](docs/preview-pack-manifest.md) 참고)
-4. 별도 설치 없이 `NoljaTinyEditor.exe`를 실행합니다.
-
-[소스 코드 저장소](https://github.com/timothy97/NoljaTinyEditor)에서 코드와 빌드 방법을 확인할 수 있습니다.
 
 ## 빌드 방법 (Windows / MSVC)
 
