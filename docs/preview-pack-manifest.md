@@ -1,25 +1,56 @@
-# 미리보기 팩 설명 파일과 신뢰 경계
+# Preview Pack Manifest Specification
 
-3단계 구현은 `<EXE 폴더>/previews/<pack-id>/manifest.txt`를 사용한다. 서명 모드에서는 `manifest.sig`도 필요하다. 팩 ID는 영문 소문자·숫자·`_`·`-`로 된 1~48자이며, 폴더 이름과 `id`가 일치해야 한다. 입력은 최대 4,096바이트의 ASCII이고, 다음 순서의 필드와 마지막 줄 바꿈까지 포함한 LF 텍스트만 받는다. 중복·누락·알 수 없는 필드, CRLF, NUL, 경로 구성 요소는 거부한다.
+Preview packs live under `previews/<id>/` next to `NoljaTinyEditor.exe`. Each pack directory contains `manifest.txt`, its detached binary signature `manifest.sig`, its DLL binary, and any declared signed asset files.
 
-```text
-id=example
-version=1.0
-abi=1
-arch=x64
-input=file
-extensions=.db,.sqlite
-header=53514c69746520666f726d6174203300
-dll=pack.dll
-sha256=<소문자 16진수 64자>
-```
+## Format & Field Order
 
-`input`은 `file` 또는 `buffer`, 확장자는 소문자 최대 8개다. `header`는 파일 시작에 일치해야 하는 최대 32바이트의 소문자 16진수이며, 빈 값이면 헤더 조건이 없다. DLL 이름은 폴더 안의 단일 소문자 파일명이어야 한다. `manifest.sig`는 텍스트 전체의 SHA-256에 대한 RSA PKCS#1 v1.5 바이너리 서명이고, 공개키는 Windows `BCRYPT_RSAPUBLIC_BLOB` 형식이다. DLL은 최대 128 MiB로 제한한다.
+`manifest.txt` uses UTF-8 `key=value\n` lines (`\n` LF line endings) in strict field order:
 
-프로세스에서 첫 형식 판별 시 팩 폴더 존재 여부를 한 번 확인한다. 확장자와 선언된 헤더가 모두 일치해야 한다. 내장 형식이 우선이고 여러 팩이 일치하면 선택하지 않는다. 탐색은 최대 256개 항목 및 유효 팩 32개로 제한하며 한도를 넘으면 인덱스 전체를 비운다. DLL은 명시적 활성화 시 해시 확인 후에만 로드하며, 경로의 모든 디렉터리와 DLL을 잠그고 재분석 지점을 거부한다. 종속 DLL 검색은 System32로 제한하므로 팩의 전용 코드는 정적 링크해야 한다. 로드 후 ABI와 필수 콜백을 검사하고 불일치하면 해제한다. 같은 프로세스의 DLL은 격리되지 않는다.
+Common header fields:
+- `id`: Lowercase pack identifier (`[a-z0-9_-]+`, max **48** chars), matching the folder name under `previews/<id>/`.
+- `version`: Version string (e.g. `1.0.0`, max 32 chars).
+- `abi`: Preview pack API major version (`1` or `2`).
+- `arch`: Target architecture (`x64`).
 
-현재 기본판은 사용자 요청에 따라 **개발용 무서명 모드**로 동작한다. `manifest.sig`는 확인하지 않으며, SHA-256은 선언된 파일의 변경만 감지하고 작성자를 인증하지 않는다. 팩 폴더를 변경할 수 있는 사람은 임의의 DLL과 해시를 함께 넣을 수 있으므로 신뢰하는 팩만 사용한다. 공식 서명 체계는 별도 작업에서 도입해야 한다. 서명 검증 코드는 별도 시험 모드에서 계속 검증하며 시험 RSA 개인키는 저장하지 않는다.
+### `abi=1` Manifest (Single Rule)
 
-파일형 팩과 일치하면 앞부분만 읽고 미리보기 탭을 연다. Hex 전환 시 원본 바이트를 읽는다. 편집 버퍼형은 기존 파일 로더가 변환 전에 복사한 접두부를 매칭에 사용하고, 분할 또는 미리보기에 들어갈 때 팩을 활성화한다. 확장자와 내용으로 확인한 내장 형식은 우선한다.
+Followed in order by:
+- `input` is `buffer` to read unsaved text via `NoljaPPHost.get_buffer_info` and `NoljaPPHost.read_buffer`, or `file` to read the saved path in `NoljaPPCreateInfo.path_utf16`.
+- `extensions`: Comma-separated dot-prefixed lowercase extensions (max **8** entries per rule, e.g. `.md,.markdown`).
+- `header`: Lowercase hex magic-byte prefix or empty (`header=`).
+- `dll`: Lowercase DLL filename under `previews/<id>/` ending in `.dll` (e.g. `my_pack.dll`).
+- `sha256`: 64-character lowercase hex SHA-256 of the `dll` file.
 
-검증 명령: `powershell -NoProfile -ExecutionPolicy Bypass -File tests\preview_packs\run-integration.ps1`. 실제 편집기와 독립 시험 호스트를 빌드하며 산출물은 새 `build` 하위 폴더에 생성된다. 연결점 생성 권한이 없는 환경에서는 해당 생성 시험을 건너뛰고, 기존 시스템 재분석 지점의 거부를 확인한다.
+`abi=1` defaults `rule_id="default"`, `default_view=preview` (when `input=file`) or `text` (when `input=buffer`), and `detector=none`.
+
+### `abi=2` Manifest (Multi-Rule & Assets)
+
+`abi=2` extends `abi=1` so a single DLL can register multiple format rules and signed companion asset files (`previews/<id>/<rel_path>`). After `arch=x64`, `abi=2` requires in order:
+
+- `name`: Display name (printable ASCII, 1..64 chars, e.g. `Image`).
+- `dll`: Lowercase DLL filename ending in `.dll`.
+- `sha256`: 64-character lowercase hex SHA-256 of the `dll` file.
+- `asset_count`: Integer count (`0..8`, `PP_MAX_ASSETS`) of additional signed files under `previews/<id>/`.
+- `asset<N>` (`N = 0..asset_count-1`): `<rel_path>|<size>|<sha256>`
+  - `<rel_path>`: Forward-slash relative path without leading/trailing `/`, `.`, or `..` (max 120 chars, lowercase `[a-z0-9_.-/]`, e.g. `lang/ko.ini`).
+  - `<size>`: Expected file byte size (`1..PP_MAX_ASSET_BYTES`).
+  - `<sha256>`: 64-character lowercase hex SHA-256 of that file.
+- `rule_count`: Integer count (`1..8`, `PP_MAX_RULES`) of matching rules.
+- `rule<N>` (`N = 0..rule_count-1`): `<rule_id>|<input>|<default_view>|<detector>|<extensions_csv>|<header_hex>`
+  - `<rule_id>` is the unique rule identifier passed in `NoljaPPCreateInfo.rule_id_u8` (`[a-z0-9_-]+`, 1..32 chars, e.g. `raster_a`, `svg`).
+  - `<input>`: `buffer` or `file`.
+  - `<default_view>`: Default view mode for new tabs (`text`, `split`, or `preview`).
+  - `<detector>`: Content sniffer (`none` or `json_sniff`).
+  - `<extensions_csv>`: Comma-separated dot-prefixed extensions (max **8** entries per rule, e.g. `.png,.jpg,.gif`); may be empty only when `<detector>` is not `none`.
+  - `<header_hex>`: Lowercase hex magic prefix (or empty).
+
+No undeclared files may exist inside `previews/<id>/`: official pack staging and post-update verification enforce strict allowlist equality against `manifest.txt`, `manifest.sig`, `dll`, and `asset0..asset<asset_count-1>`.
+
+For `abi=2`, export `NoljaPreviewPackGetApi` and return a `const NoljaPPApi *` with `abi_major = NOLJA_PP_ABI_V2`. Its `create` callback receives the matched rule as `info->rule_id_u8` with byte count `info->rule_id_len`. A single DLL can also return a v1 table when the host requests `NOLJA_PP_ABI_V1`. See [the public ABI header](../src/preview_pack_api.h) for the function signatures and size checks.
+
+`NoljaPPHost.open_url` accepts navigation requests on the UI thread. The editor copies each accepted URL and processes the queue after outstanding pack callbacks return. Closing the source preview cancels its queued requests.
+
+## Trust Policy & Signature
+
+1. **Signed Mode (Production Default, `PP_TRUST_SIGNED`)**: Release builds verify `manifest.sig` (detached **RSA PKCS#1 v1.5 + SHA-256** signature over `manifest.txt` using `scripts\sign-pack.ps1` and the embedded `BCRYPT_RSAPUBLIC_BLOB` public key in [src/preview_pack_pubkey.h](../src/preview_pack_pubkey.h)), the `dll` byte size and SHA-256 hash, and every `asset<N>` file size and SHA-256 hash before loading the DLL.
+2. **Developer Override (`#ifdef NOLJA_PP_DEV_UNSIGNED`)**: Compiling with `/DNOLJA_PP_DEV_UNSIGNED` permits unsigned local development packs (intended solely for local test builds, never release artifacts).
