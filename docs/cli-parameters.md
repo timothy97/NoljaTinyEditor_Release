@@ -82,7 +82,25 @@ NoljaTinyEditor.exe [옵션...] [파일경로...]
 
 ---
 
-### 4. 조합 및 구분자 옵션
+### 4. 툴바 표시 지정 (`--toolbar`, `--no-toolbar`)
+
+`NoljaTinyEditor.ini`의 `[Toolbar] ShowToolbar` 설정과 무관하게 해당 실행의 툴바 표시 여부를 강제로 지정합니다.
+
+| 옵션 (동의어) | 설명 |
+| :--- | :--- |
+| `--toolbar`, `-toolbar`, `/toolbar` | 툴바를 강제로 표시 |
+| `--show-toolbar`, `-show-toolbar`, `/show-toolbar`, `-tb`, `/tb` | `--toolbar`와 동일 |
+| `--toolbar=on\|1\|true\|show` (`-`, `/`, `:` 허용) | 툴바를 강제로 표시 |
+| `--no-toolbar`, `-no-toolbar`, `/no-toolbar` | 툴바를 강제로 숨김 |
+| `--hide-toolbar`, `-hide-toolbar`, `/hide-toolbar`, `-notb`, `/notb` | `--no-toolbar`와 동일 |
+| `--toolbar=off\|0\|false\|hide` (`-`, `/`, `:` 허용) | 툴바를 강제로 숨김 |
+
+**동작 방식:**
+- 명령줄 지정은 현재 실행 창에만 적용되며 `NoljaTinyEditor.ini`에 저장된 기본 `ShowToolbar` 설정을 덮어쓰지 않습니다.
+
+---
+
+### 5. 조합 및 구분자 옵션
 
 | 옵션 | 설명 |
 | :--- | :--- |

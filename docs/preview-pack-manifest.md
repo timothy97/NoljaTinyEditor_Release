@@ -46,11 +46,11 @@ Followed in order by:
 
 No undeclared files may exist inside `previews/<id>/`: official pack staging and post-update verification enforce strict allowlist equality against `manifest.txt`, `manifest.sig`, `dll`, and `asset0..asset<asset_count-1>`.
 
-For `abi=2`, export `NoljaPreviewPackGetApi` and return a `const NoljaPPApi *` with `abi_major = NOLJA_PP_ABI_V2`. Its `create` callback receives the matched rule as `info->rule_id_u8` with byte count `info->rule_id_len`. A single DLL can also return a v1 table when the host requests `NOLJA_PP_ABI_V1`. See [the public ABI header](../src/preview_pack_api.h) for the function signatures and size checks.
+For `abi=2`, export `NoljaPreviewPackGetApi` and return a `const NoljaPPApi *` with `abi_major = NOLJA_PP_ABI_V2`. Its `create` callback receives the matched rule as `info->rule_id_u8` with byte count `info->rule_id_len`. A single DLL can also return a v1 table when the host requests `NOLJA_PP_ABI_V1`. See `src/preview_pack_api.h` for the function signatures and size checks.
 
 `NoljaPPHost.open_url` accepts navigation requests on the UI thread. The editor copies each accepted URL and processes the queue after outstanding pack callbacks return. Closing the source preview cancels its queued requests.
 
 ## Trust Policy & Signature
 
-1. **Signed Mode (Production Default, `PP_TRUST_SIGNED`)**: Release builds verify `manifest.sig` (detached **RSA PKCS#1 v1.5 + SHA-256** signature over `manifest.txt` using `scripts\sign-pack.ps1` and the embedded `BCRYPT_RSAPUBLIC_BLOB` public key in [src/preview_pack_pubkey.h](../src/preview_pack_pubkey.h)), the `dll` byte size and SHA-256 hash, and every `asset<N>` file size and SHA-256 hash before loading the DLL.
+1. **Signed Mode (Production Default, `PP_TRUST_SIGNED`)**: Release builds verify `manifest.sig` (detached **RSA PKCS#1 v1.5 + SHA-256** signature over `manifest.txt` using `scripts\sign-pack.ps1` and the embedded `BCRYPT_RSAPUBLIC_BLOB` public key in `src/preview_pack_pubkey.h`), the `dll` byte size and SHA-256 hash, and every `asset<N>` file size and SHA-256 hash before loading the DLL.
 2. **Developer Override (`#ifdef NOLJA_PP_DEV_UNSIGNED`)**: Compiling with `/DNOLJA_PP_DEV_UNSIGNED` permits unsigned local development packs (intended solely for local test builds, never release artifacts).
