@@ -1,12 +1,115 @@
-# Nolja Tiny Editor Terminal Pack
+# 터미널 팩 사용 가이드
 
-Run PowerShell and Command Prompt in tabs below your document. The optional pack uses Windows ConPTY and targets Windows 10 version 1809 or later on x64.
+편집 중인 파일이 있는 폴더에서 PowerShell이나 명령 프롬프트(CMD)를 열 수 있습니다. 예를 들어 위쪽에서 스크립트를 수정하고 아래쪽에서 실행 결과를 확인하세요. 여러 셸을 탭으로 열어 두고 패널을 숨겨도 명령은 계속 실행됩니다.
 
-## Install or check the pack
+![편집기 아래에 CMD와 PowerShell 두 탭을 열고 CMD에서 파일 목록을 확인하는 모습](screenshots/terminal-screenshots/Nolja-Terminal-ko-Light.png)
 
-The **full** ZIP includes the signed terminal. With **base** or **standard**, extract `NoljaTinyEditor-pack-terminal.zip` beside the editor EXE to add it separately.
+> 일부 화면은 개발 중에 촬영해 제목 표시줄의 버전과 상단 메뉴가 다릅니다. v1.2.4에서는 **도구 → 터미널**로 여세요.
 
-For a regular editor installation, close the editor and place all three files from a compatible officially signed Terminal Pack together under `tools\terminal` beside the EXE. Keep this layout in a local folder without junctions or symbolic links.
+## 처음 실행하기
+
+1. [최신 릴리스](https://github.com/timothy97/NoljaTinyEditor_Release/releases/latest)에서 **전체판**(`NoljaTinyEditor-full.zip`)을 받으면 터미널이 포함되어 있습니다. 기본판이나 표준판을 사용한다면 편집기를 종료하고 `NoljaTinyEditor-pack-terminal.zip`을 실행 파일이 있는 폴더에 풉니다.
+2. 저장된 파일을 열고 **도구 → 터미널**을 선택하거나 **Ctrl + 백틱**(숫자 1 왼쪽의 `` ` `` 키)을 누르세요. 처음에는 PowerShell이 열립니다. CMD로 시작하려면 **도구 → 새 터미널 → 명령 프롬프트 (CMD)**를 선택하세요.
+3. `dir`을 입력하고 Enter를 눌러 현재 폴더의 파일을 확인하세요. **F6**을 누르면 문서 편집으로 돌아갑니다.
+
+터미널은 Windows x64에서 ConPTY를 사용하며 Windows 10 버전 1809 이상을 대상으로 합니다. PowerShell 7이 기본 설치 경로에 없으면 Windows PowerShell을 사용합니다.
+
+**터미널은 미리보기 팩 자동 업데이트 대상에서 제외됩니다.** 갱신할 때는 편집기를 종료하고 같은 릴리스의 전체판이나 터미널 팩을 다시 풀어 주세요.
+
+## 탭과 패널 다루기
+
+| 하려는 일 | 방법 |
+| --- | --- |
+| 새 PowerShell 열기 | 탭 오른쪽 **+** 또는 **Ctrl + Shift + 백틱** |
+| PowerShell과 CMD 중 선택 | **+** 옆의 **⌄ 셸 프로필 선택** |
+| 다른 세션 보기 | 탭을 클릭합니다. 화면에 다 보이지 않으면 **… 세션 및 추가 작업**에서 선택하세요. 다른 탭에 새 출력이 생기면 점이 표시됩니다. |
+| 패널 높이 조절 | 위쪽 경계선을 끌거나 **패널 확대**와 **패널 크기 복원**을 사용합니다. |
+| 실행 중인 작업을 유지하며 숨기기 | 오른쪽 **−** 버튼을 누릅니다. **도구 → 터미널**로 다시 열면 이전 출력이 보입니다. |
+| 현재 세션 종료 | 활성 탭의 **×** 또는 **Ctrl+Shift+W**를 누릅니다. 실행 중인 프로그램도 종료되므로 확인 창에서 내용을 확인하세요. **Ctrl+W**는 셸로 전달됩니다. |
+
+마지막 탭을 닫으면 패널이 자동으로 숨겨집니다. 다시 열면 기본 셸이 하나 시작됩니다. 한 패널에서 최대 **8개**의 세션을 사용할 수 있습니다. 시작하거나 정리 중인 세션과 종료 후 남아 있는 탭도 개수에 포함됩니다.
+
+[통신 팩](comm-pack.md)도 설치했다면 상태 표시줄에서 **터미널**과 **통신**을 눌러 전환하세요. 숫자는 실행 중인 세션 수입니다. 통신에서 **Ctrl + 백틱**으로 터미널을 열었다면 같은 키를 다시 눌러 통신으로 돌아갈 수 있습니다.
+
+![상태 표시줄에 표시되는 터미널 및 통신 세션 전환 버튼](screenshots/comm-dock.png)
+
+### 새 탭이 열리는 폴더
+
+새 세션은 현재 저장된 파일의 상위 폴더에서 시작합니다. 저장 전 문서, 가상 문서, 사라진 파일, 네트워크 경로 또는 지원 길이를 넘는 경로라면 로컬 사용자 폴더(`USERPROFILE`)를 사용합니다. 두 위치를 모두 사용할 수 없으면 시작할 수 없습니다.
+
+하단의 **시작 폴더**는 처음 열었던 위치입니다. 다른 문서로 전환해도 기존 셸의 작업 폴더는 그대로이며, `cd`로 이동해도 하단 표시는 바뀌지 않습니다. 현재 위치는 PowerShell에서 `Get-Location`, CMD에서 `cd`로 확인하세요.
+
+## 출력 복사와 붙여넣기
+
+- **복사하고 선택을 해제하려면** 텍스트를 드래그한 뒤 **Ctrl+C** 또는 마우스 오른쪽 버튼을 누르세요. 선택 영역이 없으면 Ctrl+C는 실행 중인 명령에 중단 신호를 보내고, 우클릭은 메뉴를 엽니다.
+- **선택을 유지하려면** **Ctrl+Shift+C**를 사용하세요. 선택 상태에서 메뉴를 열려면 **Shift+우클릭** 또는 **Shift+F10**을 누릅니다.
+- **붙여넣기** 단축키는 **Ctrl+Shift+V** 또는 **Shift+Insert**입니다. 마지막에 붙은 줄바꿈 하나로도 명령이 실행될 수 있습니다. 여러 줄을 붙여넣을 때는 확인 창에서 내용을 먼저 검토하세요.
+
+자동 줄바꿈은 복사할 때 다시 이어 붙이고 실제 줄바꿈은 유지합니다. 두 칸을 차지하는 한글은 한쪽만 선택해도 한 글자로 복사됩니다. 클립보드가 사용 중이면 잠시 재시도하며, 실패해도 선택은 남습니다. 선택한 행이 바뀌거나 이력에서 사라지면 다시 선택하세요.
+
+입력 대기열은 제어 표식을 포함해 최대 65,536 UTF-8 바이트입니다. 너무 긴 내용은 나누어 붙여넣으세요. 잘못된 유니코드나 Escape 같은 제어 문자가 포함된 입력은 거부됩니다.
+
+## 이전 출력 검색하기
+
+![세션 및 추가 작업 메뉴의 터미널 이력 검색, 이력 크기, 배경색과 확대 항목](screenshots/terminal-screenshots/more-96-ko.png)
+
+1. 오른쪽 위 **… → 터미널 이력 검색**을 선택하세요.
+2. 찾을 문자열을 입력합니다. 현재 탭의 화면과 보관된 출력에서 대소문자를 구분해 찾습니다. 검색창에 입력하는 한글은 셸로 전달되지 않습니다.
+3. **Enter**로 다음 결과, **Shift+Enter**로 이전 결과로 이동합니다. **Esc**를 누르거나 다른 탭을 선택하면 검색이 닫힙니다.
+4. 마우스 휠이나 **Shift+Page Up / Page Down**으로 이전 출력을 살펴보고 **Ctrl+End**로 실시간 출력에 돌아옵니다. 이미 실시간 출력 중이라면 Ctrl+End는 셸로 전달됩니다.
+
+**… → 이력 크기**에서 세션마다 0, 500, 1,000, 1,500줄 중 하나를 선택합니다. 기본값은 1,500줄이며 0은 이력 보관을 끕니다. 줄 수를 줄이면 열린 모든 탭에서 오래된 행을 즉시 버리며, 다시 늘려도 복구되지 않습니다. 전체 화면 프로그램이 대체 화면을 사용하는 동안에는 해당 화면에서만 검색할 수 있습니다.
+
+## 배경색과 글꼴 바꾸기
+
+![터미널 배경색 메뉴에서 라이트, 다크 또는 프로그램 테마를 선택하는 화면](screenshots/terminal-screenshots/background-96-ko.png)
+
+- **… → 터미널 배경색**에서 라이트, 다크, 프로그램 테마(기본값)를 선택하세요. 명령 영역에만 적용되어 밝은 편집기와 어두운 터미널을 함께 쓸 수 있습니다. Windows 고대비 설정이 우선합니다.
+- **서식 → 미리보기 글꼴**에서 **터미널**의 **고정폭** 글꼴을 지정하세요. 탭과 메뉴는 편집기의 UI 글꼴을 따릅니다.
+- **…** 메뉴에서 글자 크기를 50~200% 범위로 10%씩 조절하거나 100%로 복원합니다. 모든 터미널 탭에 적용되며 문서와 다른 팩의 배율은 유지됩니다.
+
+### PowerShell에서 흐린 글자가 보일 때
+
+![PowerShell에서 직접 입력한 Get-Item과 흐리게 표시된 README.md 예측 부분](screenshots/terminal-screenshots/prediction-dark.png)
+
+두 번째 줄의 흐린 부분은 PSReadLine이 이전 명령을 바탕으로 제안한 내용입니다. Enter를 누르면 직접 입력했거나 수락한 부분만 실행됩니다. 예측 표시 방식은 셸 설정에 따라 달라질 수 있습니다.
+
+## 키보드로 이동하기
+
+터미널 본문에 입력 커서가 있을 때의 기본 동작입니다. 한글 조합 중에는 조합을 확정하거나 취소한 뒤 단축키를 사용하세요.
+
+| 키 | 동작 |
+| --- | --- |
+| Ctrl+Tab 또는 Ctrl+Page Down | 다음 터미널 탭 |
+| Ctrl+Shift+Tab 또는 Ctrl+Page Up | 이전 터미널 탭 |
+| Ctrl+Shift+W | 현재 터미널 탭 닫기 |
+| F6 | 편집기로 이동합니다. 반복해서 누르면 도구 모음과 열린 패널을 순환합니다. |
+| Shift+F6 | 터미널 버튼으로 이동합니다. Tab과 Shift+Tab으로 이동하고 Enter 또는 Space로 실행합니다. |
+| 방향키 / Esc | 메뉴 항목 이동 / 메뉴를 닫거나 본문으로 복귀 |
+| Tab, Enter, Esc, Ctrl+A, Ctrl+Z, Ctrl+L | 본문에서는 셸이나 실행 중인 프로그램으로 전달 |
+
+### 설정 파일 예시
+
+실행 파일 옆의 `NoljaTinyEditor.ini`에서 해당 섹션을 찾아 수정하세요. 편집기에서 직접 저장하면 단축키를 다시 읽습니다. 다른 편집기로 수정할 때는 NoljaTinyEditor를 먼저 종료하세요.
+
+```ini
+[Shortcuts]
+ViewTerminal=Ctrl+`
+TerminalNewPS=Ctrl+Shift+`
+TerminalNewCmd=F9
+
+[Terminal]
+Theme=Program
+HistoryLines=1500
+```
+
+CMD 단축키는 기본적으로 비어 있습니다. 위 예시는 F9가 비어 있을 때 지정하는 방법입니다. 단축키를 해제하려면 `None`으로 설정하세요. 기존 편집기 단축키가 우선하며 Ctrl+C, Ctrl+Tab, Ctrl+Shift+W, F6, Ctrl+Alt 조합은 위 세 명령에 지정할 수 없습니다.
+
+`Theme`은 `Program`, `Light`, `Dark` 중 하나이며 `HistoryLines`는 0~1500 사이의 정수입니다. 글꼴과 배율은 `[PreviewFonts]`의 `PreviewFont.terminal.2`에 저장됩니다.
+
+## 설치 및 종료 문제 해결
+
+**도구 메뉴에 터미널이 없어요.** 실행 파일 아래에 다음 세 파일이 함께 있는지 확인하세요. 로컬 폴더를 사용하고 심볼릭 링크나 정션은 피하세요. 서명이 유효하지 않거나 ConPTY를 사용할 수 없으면 터미널을 열 수 없습니다.
 
 ```text
 NoljaTinyEditor.exe
@@ -15,121 +118,29 @@ tools\terminal\manifest.bin
 tools\terminal\manifest.sig
 ```
 
-Start the editor and look for **Tools → Terminal**. The preview pack updater does not install or update the Terminal Pack. To disable it, close the editor and move the `tools\terminal` folder out of the installation.
+**메뉴는 보이지만 패널이 열리지 않아요.** 처음 열 때 DLL과 서명된 매니페스트를 대조합니다. 편집기를 종료하고 호환되는 동일 버전의 파일 세 개를 함께 교체하세요. 팩을 사용하지 않으려면 종료 후 `tools\terminal` 폴더를 설치 경로 밖으로 옮깁니다.
 
-- **Terminal is missing from Tools.** Check the folder layout, the three files and Windows support for ConPTY. An incomplete installation or an invalid manifest signature leaves the terminal commands unavailable. You can still edit files.
-- **The command appears but the panel fails to open.** The editor checks the DLL against the signed manifest immediately before loading it on first use. A mismatched DLL or an incompatible interface can prevent opening. Close the editor, replace the complete set with a compatible copy and restart.
+**exit를 입력해도 탭이 남아요.** 콘솔에 연결된 하위 프로그램이 있으면 탭이 남습니다. Windows 11 24H2 이상에서 마지막 콘솔 연결 해제를 감지하면 탭을 닫을 수 있습니다. 이 기능을 사용할 수 없으면 세션에 속한 프로세스가 모두 끝날 때까지 기다립니다. 실행 실패나 비정상 종료 시에는 진단을 위해 탭이 남을 수 있습니다. **… → 새 탭에서 셸 다시 시작**으로 같은 종류의 셸을 새 탭에서 여세요.
 
+**편집기를 다시 열면 세션도 복원되나요?** 문서만 복원됩니다. 셸을 다시 실행하거나 명령을 재생하지 않습니다. 편집기 종료나 업데이트 전에 숨겨진 세션까지 한 번에 종료할지 묻습니다. 취소하거나 문서 저장을 취소하면 세션이 유지됩니다. Windows 로그오프나 강제 종료 시에는 추가 확인 없이 출력이 사라질 수 있습니다.
 
-## Open and manage tabs
+## 지원 범위와 검증 환경
 
-Choose **Tools → Terminal** or press **Ctrl + Backtick** (the `` ` `` key). The first time you open the panel this way, it starts PowerShell. To start directly in CMD, choose **Tools → New Terminal → Command Prompt (CMD)**. You can also use the command palette.
+각 탭은 독립된 ConPTY를 사용합니다. 색상, 커서 이동, 화면 지우기와 대체 화면을 지원합니다. 최대 화면은 240열 × 100행입니다. 창 크기를 바꿔도 이전 출력의 줄 너비는 그대로입니다. 완전한 VT 호환, 마우스 이벤트 전달, 복잡한 이모지 조합이 필요한 프로그램은 표시나 입력이 다를 수 있습니다.
 
-When both tools are installed, select **Terminal** or **Comm** on the status bar to switch panels. Each tab shows its running session count. If you use **Ctrl + Backtick** to switch from Comm to Terminal, press it again to return to Comm. Selecting the active status tab hides the panel.
+Windows 11 x64 빌드 26300.10251에서 PowerShell 7, PSReadLine, CMD와 한글 입력 확정·취소를 시험했습니다. Windows 10 1809 실기, 한자 후보 선택과 실제 Windows 클립보드 연동은 해당 시험에 포함되지 않았습니다.
 
-- Press **+** or **Ctrl+Shift+Backtick** for another PowerShell. Use **Choose shell profile** beside **+** for either shell. The pack checks `PowerShell\7\pwsh.exe` under Program Files and uses Windows PowerShell if PowerShell 7 is missing. If the installed executable fails to start, check the error shown in the panel.
-- Select a tab to see its output. A dot indicates new background output. Only the active tab shows **×**. Hovering over another tab leaves its close button hidden. If space is tight, open **Sessions and more actions** (More) to switch tabs or find hidden close commands.
-- Drag the top divider to resize the panel. Use **Expand panel** and **Restore panel size** to switch between the expanded and previous sizes.
-- **Hide** or toggle **Tools → Terminal** to keep programs running in the background. Reopen the panel to resume viewing their output.
-- **Close** with **×** or press **Ctrl+Shift+W** in the terminal to close the active tab. **Ctrl+W** goes to the shell. Confirming the prompt for a running session stops programs in that session. Cancel is the default. Closing the last tab hides the panel. Reopen it to start a new default shell.
-- Enter `exit` to close the current shell and its tab. The tab stays open while a child process is still connected to the console. On Windows 11 24H2 or later, [ReleasePseudoConsole](https://learn.microsoft.com/en-us/windows/console/releasepseudoconsole) lets the tab close once the last console client disconnects. Detached background tasks can keep running. If this API is unavailable or fails, the tab waits for all processes in the session's job to exit. When the last tab closes, the terminal panel hides automatically. Launch failures and exception statuses (exit codes with the high bit set) leave the tab open for diagnosis. **Restart** in More starts the same shell type in a new tab.
-- Each panel has **eight session slots**. Starting sessions, ended tabs and sessions still being cleaned up count toward the limit. Close unused tabs and allow cleanup to finish before trying again.
+<details>
+<summary>메모리 사용 한도와 개발용 테스트 ZIP</summary>
 
-## Keyboard and focus
+Windows x64의 4 KiB 페이지 기준으로 기본·대체 화면은 세션당 770,048바이트입니다. 이력은 50행씩 최대 30블록을 필요할 때 할당하며 블록당 192,512바이트입니다. 화면과 이력을 합하면 세션당 최대 6,545,408바이트, 8개 세션에서 약 49.94 MiB입니다. 이는 셸 프로세스, ConPTY, 스레드, 입출력 버퍼, 그리기 버퍼 등을 제외한 수치입니다.
 
-These defaults apply when the terminal body has focus. While you compose text with an IME, finish or cancel the composition before using shortcuts.
+소스 저장소에서 PowerShell 7과 x64 MSVC 도구를 사용한다면 루트에서 다음 명령으로 검토용 ZIP을 만들 수 있습니다.
 
-| Key | Action |
-| --- | --- |
-| Ctrl+Tab or Ctrl+Page Down | Next terminal tab |
-| Ctrl+Shift+Tab or Ctrl+Page Up | Previous terminal tab |
-| Ctrl+Shift+C | Copy selected output |
-| Ctrl+Shift+V or Shift+Insert | Paste into the shell |
-| Ctrl+C | Copy and clear selected output. Without a selection, send Ctrl+C to the shell to interrupt a command. |
-| Shift+F10 | Open the terminal context menu |
-| Tab, Enter, Esc, Ctrl+A, Ctrl+Z, Ctrl+L | Send to the shell or foreground program |
-| Shift+Page Up / Page Down or mouse wheel | Browse output |
-| Ctrl+End | Return to live output while browsing history. At live output the shell receives this key. |
-| F6 | Return to the editor. Further presses cycle through the main toolbar and back to the visible panel with the default bindings. |
-| Shift+F6 | Focus the terminal controls. Use Tab or Shift+Tab to move, Enter or Space to activate, arrow keys in menus and Esc to dismiss a menu or return to the body. |
-
-### Change the editor shortcuts
-
-Edit `[Shortcuts]` in `NoljaTinyEditor.ini` beside the EXE. Saving this file in NTE reloads the shortcuts. If you use another editor, close NTE first. These are the defaults. The blank entry leaves New Command Prompt unassigned.
-
-```ini
-[Shortcuts]
-ViewTerminal=Ctrl+`
-TerminalNewPS=Ctrl+Shift+`
-TerminalNewCmd=
+```powershell
+pwsh -NoProfile -File tests/terminal/run-tests.ps1 -ReviewZip
 ```
 
-For example, use `TerminalNewCmd=F9` if F9 is free. Set a value to `None` to remove a shortcut. Existing editor bindings win conflicts. Reserved combinations such as Ctrl+C, Ctrl+Tab, Ctrl+Shift+W, F6 and Ctrl+Alt combinations are unavailable for these three commands. An existing reassignment of F6 can override focus cycling. Use the Tools menu if a shortcut is unavailable.
+결과는 `build\terminal-screenshots\<run-id>\NoljaTinyEditor-terminal-test.zip`에 생성됩니다. 빈 폴더에 압축을 풀고 함께 나온 실행 파일과 팩을 사용하세요. 테스트용 임시 키로 서명하므로 정식 배포본이나 다른 실행에서 생성한 파일과 섞어 사용할 수 없습니다.
 
-## Starting folder and session lifetime
-
-For file listings, the bundled terminal requests two-digit hours in PowerShell 7 and Windows PowerShell 5.1. This changes the session's short time format, including other commands that use that format. It preserves the 12/24-hour convention and leaves Windows settings and profiles untouched. Restricted PowerShell sessions and programs with custom formats can keep their own display.
-
-Each new shell receives the parent directory of the active saved file. The host checks for an existing file and directory on a drive-letter path that fits the Windows `MAX_PATH` buffer. The pack validates the directory again before launch. Fixed, removable and RAM drives are supported. Unsaved and virtual documents, missing files or directories, UNC paths, mapped network drives and paths outside these limits use a validated local `USERPROFILE` directory. The panel indicates fallback and displays the starting directory. This label stays the same after a shell command such as `cd`. If neither location is usable, the session cannot start. Changing documents never changes an existing shell's working directory.
-
-Hot Exit restores editor documents only. It does not start a shell or replay commands.
-
-When you close the editor or apply an update that exits the app, one confirmation covers all starting and running sessions, including hidden ones. **Cancel** is the default. Older ABI 1 packs without a session count receive a general warning if their panel exists. Confirming this warning permits the normal document save or recovery flow to proceed. Cancelling a document save or failing to save recovery data keeps the window and sessions open. Shutdown of the panel starts at window destruction.
-
-During Windows logoff or shutdown, the editor leaves the system query to Windows. A cancelled shutdown leaves the sessions intact. On a confirmed end-session notification, the editor requests terminal cleanup without another prompt. Forced process termination can skip these callbacks and lose pending output. The session job's kill-on-close policy is the fallback for contained child processes. Cleanup and shutdown timing on supported Windows versions still require field verification.
-
-## Select, copy, paste and find output
-
-Drag in either direction, then press **Ctrl+C** or right-click in the terminal body to copy and clear the selection. If the clipboard is busy, the terminal retries briefly. A failed copy leaves the selection available for another attempt. Holding Ctrl+C after copying does not interrupt the shell.
-
-To keep the selection, use **Ctrl+Shift+C** or open the menu with **Shift+right-click** or **Shift+F10** and choose **Copy selection**. With no selection, right-click opens the menu.
-
-Selecting either cell of a two-cell character includes the entire character once. Copy keeps typed spaces within the selection, excludes unused cells after the end of a line and places CRLF between hard lines. Rows joined by automatic wrapping are copied without an extra newline. Retained history keeps its original line lengths when the window gets narrower.
-
-Selections follow the original rows as new output scrolls into view. Editing or losing any selected row, clearing its history or switching between the main and alternate screens invalidates the selection. A change of grid or display settings may also clear it. Select the text again before copying.
-
-Press **Ctrl+Shift+V** or **Shift+Insert** to paste Unicode text. A line break, even at the end, can execute a command. Review the text before confirming a multiline paste. Ordinary paste converts line endings to carriage returns. Bracketed paste preserves them.
-
-A paste must fit in the available input queue, up to 65,536 UTF-8 bytes including any bracketed paste markers. The pack rejects oversized input, invalid Unicode and unsafe controls such as Escape. If the queue is full, wait or paste smaller sections. Cancelling or losing the target session during confirmation discards the paste.
-
-Choose **More → Find in terminal history** for a case-sensitive text search of the active session's screen and retained output. On the alternate screen, search covers only that screen. Enter moves to the next match and Shift+Enter moves to the previous one. Esc closes search. While the search box is active, typing and Korean composition belong to the search box. Switching tabs closes search.
-
-The fixed grid displays Hangul syllables across two cells and stores supplementary characters as Unicode scalars. Supplementary characters in U+1F300–U+1FAFF and U+20000–U+3FFFD occupy two cells. Other supplementary characters occupy one. The grid attaches one following BMP mark to a base character in the same row for U+0300–036F, U+1AB0–1AFF, U+1DC0–1DFF, U+20D0–20FF, U+FE00–FE0F and U+FE20–FE2F. Additional marks and zero-width joiners are ignored. Complex emoji sequences can appear as separate symbols. Glyph coverage depends on the selected font and system fallback.
-
-## Theme, caret, font and zoom
-
-Use **More → Terminal background** to choose **Light**, **Dark** or **Program theme** (default) for the command area in all tabs. Text, selection and caret colors adapt to the background. Tabs, menus and the status bar continue to follow the editor. Existing `[Terminal]` settings (`Theme=Light`, `Theme=Dark` and `Theme=Program`) still work. Windows high contrast takes priority.
-
-The caret follows the Windows blink setting while the terminal has input focus and is showing live output.
-
-PowerShell history suggestions appear dimmed when PSReadLine marks them as faint (SGR 2). Pressing Enter submits only the input you have accepted or typed. Moving the caret inside an existing command keeps the rest of your input at its original brightness. High contrast, selected text and search results retain their normal highlight colors. Shells with custom prediction styles can look different.
-
-Choose **Format → Preview Fonts** and select **Monospace** for **Terminal**. Use a fixed-width font. The editor checks the terminal setting first, then the shared monospace font and a fixed-width fallback. Panel controls use the editor's UI font.
-
-In **More**, zoom terminal text from 50% to 200% in steps of 10 percentage points or reset to 100%. This applies across terminal tabs and leaves the editor and other packs at their own zoom levels. The editor saves the terminal font and zoom under `[PreviewFonts]` as `PreviewFont.terminal.2`.
-
-## Scrollback and memory limits
-
-Drag the scroll thumb on the right to browse retained rows, click the track to move by a page, or use the mouse wheel. Press **Ctrl+End** to return to live output. The thumb disappears when there is no scrollback or the shell uses the alternate screen.
-
-Use **More → Scrollback** to choose 0, 500, 1,000 or 1,500 lines per session. In the editor's INI, `HistoryLines` in the `[Terminal]` section accepts any integer from 0 to 1,500. The default is 1,500. Zero disables scrollback. A smaller limit discards the oldest rows immediately in every open tab and applies to future tabs. Increasing it cannot recover discarded rows. Search and selection are rechecked against the retained rows.
-
-The following are allocation bounds for the Windows x64 build with 4 KiB pages. They exclude allocator overhead, thread stacks, Windows and ConPTY internals and the shell processes. Committed storage and working set are different measurements.
-
-| Allocation | Limit |
-| --- | --- |
-| Normal and alternate grids | 240 columns × 100 rows × 2 grids × 16 bytes per cell. Windows rounds 768,000 bytes to 770,048 bytes per session. |
-| Scrollback | Up to 30 blocks of 50 rows, allocated on demand. Each block commits 192,512 bytes including page rounding. At the limit this adds 5,775,360 bytes per session. |
-| All grid and history cells | 6,545,408 bytes per session, up to 52,363,264 bytes (49.94 MiB) across eight sessions, including sessions awaiting cleanup. |
-| Session data | Each `TermSession` contains two 65,536-byte buffers for queued input and pending output, plus 1,700 × 16 bytes of row metadata. Each `TermLine` includes a physical row index, so rotating metadata can keep allocated blocks dense. The session's separate directory copy takes up to 520 bytes. |
-| Panel data | One viewport copy of 384,000 bytes, 100 row IDs (800 bytes), 100 visual records (2,000 bytes) and eight selection ID arrays (102,400 bytes total) are included in `Panel`. |
-| Drawing canvas | One 32-bit top-down bitmap, at most 64 MiB. Larger clients draw directly. The panel releases the previous bitmap before allocating its replacement. |
-| Icon cache | The panel uses slot 0 only. The shared cache accepts 25 nonzero symbol IDs, each at most 64 × 64 × 2 bytes, plus a 64 × 64 × 4-byte scratch buffer. The steady upper bound is 221,184 bytes. A scratch replacement can transiently add 16,384 bytes. |
-
-The standalone render comparison in `tests/terminal/test_render.c` reports the compiled structure sizes and compares partial and full bitmap updates in memory. Its forced DPI, language, theme and contrast combinations do not test a physical display or the Windows accessibility settings.
-
-## Compatibility and verification
-
-The pack supports interactive commands and builds, SGR colors, cursor movement, erase controls and an alternate screen. Each tab has its own ConPTY. The grid is limited to 240 columns and 100 rows. Applications that require full VT emulation, mouse reporting or complex grapheme shaping may display or behave incorrectly. Resizing leaves existing scrollback lines at their original widths.
-
-Testing on **Windows 11 x64 build 26300.10251** included real ConPTY sessions, PowerShell 7 with PSReadLine, CMD and Korean IME commit and cancellation. Windows 10 version 1809 remains unverified on an actual machine. Real Hanja candidate selection and Windows clipboard integration also remain unverified. Clipboard tests used an in-memory substitute. Simulated display settings do not establish behavior on physical monitors.
+</details>
