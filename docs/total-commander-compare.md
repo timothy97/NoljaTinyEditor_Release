@@ -70,10 +70,10 @@ CompareTool="D:\Programs\NoljaTinyEditor\NoljaTinyEditor.exe" --compare
 2. 화면의 − 또는 +를 누른다. 옵션이 열려 있거나 변경만 보기 상태에서는 키보드의 −와 +도 쓸 수 있다. 숫자 가운데 버튼은 D와 같이 보기 모드를 전환한다.
 3. F5로 다시 비교하면 보기 모드와 문맥 줄 수가 유지된다. 새 비교는 전체 보기로 시작한다.
 
-일반 편집기는 실행 파일 옆의 `NoljaTinyEditor.ini`에 문맥 줄 수를 저장한다. Total Commander 등에서 `--compare`로 실행하면 처음에는 일반 설정을 사용하고, 줄 수를 변경해 비교를 닫으면 `NoljaTinyEditor.compare.ini`에 별도로 저장한다. 전용 파일에는 다음 한 항목만 필요하다.
+실행 파일 옆의 `NoljaTinyEditor.ini`에서 일반 편집기는 `[Compare]`, Total Commander 등에서 `--compare`로 연 창은 `[CompareWindow]`의 문맥 줄 수를 사용한다. 비교 전용 창은 처음에는 일반 설정을 따르고, 줄 수를 변경해 비교를 닫으면 같은 파일에 다음과 같이 저장한다.
 
 ```ini
-[Compare]
+[CompareWindow]
 CompareContextLines=5
 ```
 

@@ -1,22 +1,47 @@
 # NoljaTinyEditor
 
-**초경량 코어 `.exe`(1,054 KiB) · 대용량 파일 편집 · 서명형 모듈러 미리보기 팩**
+**초경량 코어 `.exe`(1,149.5 KiB) · 대용량 파일 편집 · 서명형 모듈러 미리보기 팩**
 
 본체는 별도의 .NET이나 Electron 설치 없이 **Win32 API와 C**로 동작하는 초경량 Windows용 **텍스트 · 코드 · Hex 에디터**입니다.
 
-Markdown(Mermaid 25종 · LaTeX 수식) · JSONL/NDJSON · XML/YAML/TOML · CSV/TSV · JSON · 이미지/SVG · HTML · PDF · SQLite · ZIP/JAR/APK · Excel XLSX · Parquet/Arrow 미리보기 뷰어는 외부 팩(`previews/<id>/`)으로 분리되어 필요할 때만 검증·지연 로드됩니다. 공식 배포 팩은 RSA-2048 서명을 사용합니다.
+Markdown(Mermaid 25종 · LaTeX 수식) · JSONL/NDJSON · XML/YAML/TOML · CSV/TSV · JSON · 이미지/SVG · HTML · PDF · SQLite · ZIP/JAR/APK · Excel XLSX · Parquet/Arrow · 3D 모델/G-code 미리보기 뷰어는 외부 팩(`previews/<id>/`)으로 분리되어 필요할 때만 검증·지연 로드됩니다. 공식 배포 팩은 RSA-2048 서명을 사용합니다.
 
 | 핵심 강점 | 상세 내용 |
 | :--- | :--- |
 | **경량 코어 + 모듈러 배포** | 본체만 포함한 `base`, 기본 4팩을 포함한 `standard`, 전체 팩을 포함한 `full`, 필요한 기능만 골라 받는 **개별 팩(`pack-<id>`)**으로 구성 |
-| **실행 파일 크기** | v1.2.5 x64 본체 1,054 KiB |
+| **실행 파일 크기** | v1.2.6 x64 본체 1,149.5 KiB |
 | **메모리 관리** | 미리보기 팩을 필요할 때 불러오고 비활성 탭의 메모리를 단계적으로 정리합니다. |
 | **대용량 파일 편집** | 4 MiB 슬라이딩 메모리 매핑과 Piece Table로 원본을 읽고 변경 내용을 별도로 관리합니다. 변환이 필요 없는 UTF-8 텍스트는 4 MiB부터 매핑할 수 있습니다. |
 | **오프라인 완결형 렌더링** | Mermaid 25종 다이어그램과 LaTeX 수식을 브라우저·네트워크 없이 네이티브로 렌더링하고 오프라인 독립 SVG HTML로 내보내기 |
 
-> **실행 파일 다운로드**: [NoljaTinyEditor_Release (GitHub Releases)](https://github.com/timothy97/NoljaTinyEditor_Release/releases/latest)
+> **실행 파일 다운로드**　 [NoljaTinyEditor_Release (GitHub Releases)](https://github.com/timothy97/NoljaTinyEditor_Release/releases/latest)
+
+현재 사용자 계정에 설치하려면 `NoljaTinyEditor-Setup.exe`를 선택하세요. `NoljaTinyEditor-standard.zip`은 폴더에 풀어서 사용하는 포터블판입니다. 두 방식 모두 기본 미리보기 4종을 제공하며 설정과 세션은 서로 분리됩니다. 전환하기 전에 편집 중인 문서를 저장하세요.
+
+Windows 공인 게시자 서명은 포함되지 않습니다. 실행 전 해당 버전의 SHA-256을 확인하고, 값이 다르거나 Windows에서 실행을 차단하면 중단하세요. [파일 검증 절차](docs/releases/v1.2.6.md)
 
 ---
+
+## v1.2.6 주요 변경 사항
+
+| 3D 모델과 원문을 함께 보기 | 태블릿에서 PC의 문서 편집하기 |
+|---|---|
+| [![유성 기어의 3D 모델과 OBJ 원문](docs/screenshots/v1.2.6/model3d.png)](docs/screenshots/v1.2.6/README.md) | [![Nolja Link로 여행 노트 편집](docs/screenshots/v1.2.6/link/tablet-tab-edit.png)](docs/link-guide.md) |
+
+Windows 설치형과 함께 3D 모델 미리보기와 Nolja Link가 추가됐습니다. 편집기에서 모델을 돌려 보고, 휴대폰이나 태블릿에서 PC 문서를 읽고 수정해 보세요. v1.2.5 이후 **새 기능과 개선 42건, 버그 수정 23건**을 담았습니다.
+
+**이전 버전 사용자**는 작업 중인 문서를 저장하고 **도움말** 메뉴에서 업데이트를 확인해 본체를 먼저 갱신하세요. v1.2.5에서 업데이트하면 기존 팩 구성을 유지합니다. 이전 Full 사용자도 **도구 → 미리보기 및 확장 팩 관리**에서 새 팩인 **3D 모델**과 **Nolja Link**를 따로 추가하세요. 기존 팩은 **모두 업데이트**로 갱신할 수 있습니다.
+
+- **3D 모델** · 드래그로 회전하고 휠로 확대·축소합니다. `F`로 전체를 화면에 맞추고 **검사**에서 크기와 열린 엣지를 확인하세요.
+- **Nolja Link** · 탭을 우클릭해 **휴대폰과 공유…**를 선택하세요. 원문 읽기, Markdown 미리보기, 함께 편집 권한을 따로 관리합니다. [연결과 사용 안내](docs/link-guide.md)
+- **문서와 도구** · PDF 목차와 링크를 지원하고 HTML의 CSS 표현을 개선했습니다. 터미널에서는 `Ctrl+Shift+F`로 이력을 검색하고, 통신에서는 수신 행을 더블클릭해 HEX 덤프를 볼 수 있습니다.
+
+[릴리스 안내와 파일 검증](docs/releases/v1.2.6.md) · [3D 모델과 G-code](docs/screenshots/v1.2.6/README.md) · [Link 화면별 사용법](docs/link-guide.md) · [전체 변경 이력](docs/history.md)
+
+---
+
+<details>
+<summary>이전 버전의 주요 변경과 화면 · v1.2.5</summary>
 
 ## v1.2.5 주요 변경 사항
 
@@ -47,6 +72,12 @@ v1.2.4 이후 미리보기 팩은 9종에서 13종으로, 도구 팩은 2종에�
 | 브랜치와 커밋을 선택해 변경한 파일과 줄을 확인합니다. | 편집기에서 명령을 선택한 뒤 우클릭해 열린 터미널에서 실행합니다. |
 
 [팩 관리, 저장 충돌, SQLite, 이미지 등 전체 화면과 사용법 보기](docs/screenshots/v1.2.5/README.md)
+
+</details>
+
+## Nolja Link로 문서와 파일 공유
+
+PC에서 **도구 → Nolja Link**를 열거나 문서 탭을 우클릭해 **휴대폰과 공유…**를 누르세요. 같은 네트워크에서 기기별로 승인합니다. 공용 Wi-Fi에서는 신뢰 LAN을 사용하지 마세요. [연결 방식과 여섯 자리 승인](docs/link-guide.md#part-1) · [파일 전송](docs/link-guide.md#part-4) · [수정 제안과 공동 편집](docs/link-guide.md#part-7) · [복구와 연결 종료](docs/link-guide.md#part-11)
 
 ## 화면 미리보기
 
@@ -84,21 +115,22 @@ v1.2.4 이후 미리보기 팩은 9종에서 13종으로, 도구 팩은 2종에�
 
 ---
 
-## 미리보기 팩 별도 배포 구성 (`base` · `standard` · `full` · 개별 팩)
+## 설치형과 포터블, 개별 팩
 
 기본 실행 파일(`NoljaTinyEditor.exe`)은 텍스트·코드·Hex 편집에만 집중하며, 모든 리치 미리보기는 **서명된 외부 팩(`previews/<pack-id>/`)**으로 동작합니다. 필요에 따라 아래 배포본을 선택해 사용할 수 있습니다.
 
 ### Windows x64 다운로드 선택하기
 
-처음 설치할 때는 아래 세 가지 본체 ZIP 중 하나를 골라 폴더 구조를 유지한 채 풉니다. 개별 팩 ZIP에는 본체가 들어 있지 않습니다.
+설치형은 관리자 권한 없이 오프라인으로 설치할 수 있습니다. 포터블은 아래 ZIP 세 가지 중 하나를 골라 쓰기 가능한 폴더에 압축을 모두 풀어 주세요. 개별 팩에는 본체가 없습니다.
 
-| 배포 아카이브 | 포함 구성 | 권장 대상 |
+| 배포 파일 | 포함 구성 | 권장 대상 |
 |---|---|---|
+| **`NoljaTinyEditor-Setup.exe`** | Standard와 같은 본체와 미리보기 4종 | 시작 메뉴와 Windows 앱 제거를 사용할 때 |
 | **`NoljaTinyEditor-base.zip`** | 경량 코어(`NoljaTinyEditor.exe`, `lang/ko.ini`)만 포함 | 순수 텍스트·대용량 로그·소스 코드·Hex 편집 전용 |
 | **`NoljaTinyEditor-standard.zip`** | 코어 + 기본 미리보기 팩 4종 (`markdown`, `csv`, `json`, `image`) | 일반적인 문서·데이터·이미지 작업 사용자 |
-| **`NoljaTinyEditor-full.zip`** | 코어 + 미리보기 13종(`standard`의 4종과 `sqlite`, `jsonl`, `config`, `archive`, `xlsx`, `html`, `pdf`, `columnar`, `diff`) + [터미널](docs/terminal-pack.md), [통신](docs/comm-pack.md), [Git](docs/git-view.md) 도구 | 미리보기와 세 도구를 한 번에 설치할 때 |
+| **`NoljaTinyEditor-full.zip`** | 코어 + 미리보기 14종(`standard`의 4종과 `sqlite`, `jsonl`, `config`, `archive`, `xlsx`, `html`, `pdf`, `columnar`, `diff`, `model3d`) + [터미널](docs/terminal-pack.md), [통신](docs/comm-pack.md), [Git](docs/git-view.md), [Nolja Link](docs/link-guide.md) 도구 | 미리보기와 네 도구를 한 번에 설치할 때 |
 | **`NoljaTinyEditor-pack-<id>.zip`** | 개별 미리보기 팩 1종 (`previews/<id>/` 폴더) | 원하는 미리보기만 추가·제거할 때 |
-| **`NoljaTinyEditor-pack-terminal.zip`**, **`NoljaTinyEditor-pack-comm.zip`**, **`NoljaTinyEditor-pack-git.zip`** | 각각 `tools/terminal/`, `tools/comm/`, `tools/git/` 아래에 서명된 도구 한 종류 | `base` 또는 `standard`에 필요한 도구만 추가할 때 |
+| **`NoljaTinyEditor-pack-terminal.zip`**, **`NoljaTinyEditor-pack-comm.zip`**, **`NoljaTinyEditor-pack-git.zip`**, **`NoljaTinyEditor-pack-link.zip`** | 각각 `tools/terminal/`, `tools/comm/`, `tools/git/`, `tools/link/` 아래에 서명된 도구 한 종류 | `base` 또는 `standard`에 필요한 도구만 추가할 때 |
 
 ### 지원 미리보기 팩 목록
 
@@ -117,6 +149,7 @@ v1.2.4 이후 미리보기 팩은 9종에서 13종으로, 도구 팩은 2종에�
 | `html` | `full` / 개별 | `.html`, `.htm`, `.xhtml` | 소스와 미리보기 분할 보기, 연결된 CSS와 로컬 이미지 표시, 창 크기를 바꿔도 텍스트 선택 유지 |
 | `pdf` | `full` / 개별 | `.pdf` | 페이지 이동, 확대·축소, 문서 내 검색과 여러 페이지의 텍스트 복사 |
 | `columnar` | `full` / 개별 | `.parquet`, `.pq`, `.parq`, `.arrow`, `.feather` | 읽기 전용 페이지 탐색, 열 통계, 셀 상세, CSV 저장 |
+| `model3d` | `full` / 개별 | `.stl`, `.obj`, `.ply`, `.off`, `.3mf`, `.amf`, `.gltf`, `.glb`, `.gcode`, `.gco`, `.scad` | 3D 모델 회전·확대·축소, 파트별 표시, 단면·법선 검사, G-code 레이어별 경로 보기, OpenSCAD 파라미터 요약 · [실제 화면과 사용법](docs/screenshots/v1.2.6/README.md) |
 
 ### 팩 설치와 업데이트
 
@@ -209,6 +242,12 @@ v1.2.4 이후 미리보기 팩은 9종에서 13종으로, 도구 팩은 2종에�
 - **글꼴 선택 & 이미지 복사 & 오프라인 HTML**: `서식 → 미리보기 글꼴...`에서 수식 글꼴·배율을 지정할 수 있으며, 수식 블록 상단의 **이미지** 버튼으로 수식을 클립보드에 복사하거나 외부 네트워크 요청 0건의 독립 SVG HTML / PDF로 내보낼 수 있습니다.
 
 ---
+
+## v1.2.6에서 해결한 문제
+
+포터블이 연결 프로그램에 이미 등록되어 있어도 기존 등록을 유지한 채 설치됩니다. 저장 중 잠깐 잠긴 파일은 버전을 확인한 뒤 다시 시도합니다. 가로 스크롤바, PDF 입력, HTML 검색, 터미널 복사와 일부 USB 시리얼 장치의 연결 오류도 수정했습니다.
+
+[버그 수정 23건 전체 보기](docs/history.md#버그-패치)
 
 ## v1.2.5 주요 버그 수정
 
