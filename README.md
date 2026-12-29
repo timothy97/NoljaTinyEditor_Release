@@ -1,5 +1,7 @@
 # NoljaTinyEditor
 
+**v1.2.6 · Windows x64**　[**설치형 다운로드**](https://github.com/timothy97/NoljaTinyEditor_Release/releases/download/v1.2.6/NoljaTinyEditor-Setup.exe)　·　[**포터블 ZIP 다운로드**](https://github.com/timothy97/NoljaTinyEditor_Release/releases/download/v1.2.6/NoljaTinyEditor-standard.zip)　·　[Full ZIP · Nolja Link 포함](https://github.com/timothy97/NoljaTinyEditor_Release/releases/download/v1.2.6/NoljaTinyEditor-full.zip)　·　[전체 배포 파일](https://github.com/timothy97/NoljaTinyEditor_Release/releases/tag/v1.2.6)
+
 **초경량 코어 `.exe`(1,149.5 KiB) · 대용량 파일 편집 · 서명형 모듈러 미리보기 팩**
 
 본체는 별도의 .NET이나 Electron 설치 없이 **Win32 API와 C**로 동작하는 초경량 Windows용 **텍스트 · 코드 · Hex 에디터**입니다.
@@ -14,11 +16,21 @@ Markdown(Mermaid 25종 · LaTeX 수식) · JSONL/NDJSON · XML/YAML/TOML · CSV/
 | **대용량 파일 편집** | 4 MiB 슬라이딩 메모리 매핑과 Piece Table로 원본을 읽고 변경 내용을 별도로 관리합니다. 변환이 필요 없는 UTF-8 텍스트는 4 MiB부터 매핑할 수 있습니다. |
 | **오프라인 완결형 렌더링** | Mermaid 25종 다이어그램과 LaTeX 수식을 브라우저·네트워크 없이 네이티브로 렌더링하고 오프라인 독립 SVG HTML로 내보내기 |
 
-> **실행 파일 다운로드**　 [NoljaTinyEditor_Release (GitHub Releases)](https://github.com/timothy97/NoljaTinyEditor_Release/releases/latest)
+설치형과 포터블 Standard에는 CSV, 이미지, JSON, Markdown이 포함됩니다. 설치형은 현재 사용자 계정에 설치되며 시작 메뉴에서 열 수 있습니다. 포터블은 쓰기 가능한 폴더에 압축을 모두 풀고 실행하세요. 설정과 세션은 따로 보관하므로 전환하기 전에 문서를 저장하세요.
 
-현재 사용자 계정에 설치하려면 `NoljaTinyEditor-Setup.exe`를 선택하세요. `NoljaTinyEditor-standard.zip`은 폴더에 풀어서 사용하는 포터블판입니다. 두 방식 모두 기본 미리보기 4종을 제공하며 설정과 세션은 서로 분리됩니다. 전환하기 전에 편집 중인 문서를 저장하세요.
+**실행 전 확인**　Windows 공인 게시자 서명이 없어 SmartScreen 경고가 나타날 수 있습니다. 해시가 다르거나 Windows에서 실행을 차단하면 중단하세요. [파일 검증 절차](docs/releases/v1.2.6.md)
 
-Windows 공인 게시자 서명은 포함되지 않습니다. 실행 전 해당 버전의 SHA-256을 확인하고, 값이 다르거나 Windows에서 실행을 차단하면 중단하세요. [파일 검증 절차](docs/releases/v1.2.6.md)
+<details>
+<summary>설치형과 포터블 Standard의 SHA-256 확인</summary>
+
+| 파일 | SHA-256 |
+|---|---|
+| 설치형 | `d4a90b3c7c53d0102a4f347404d16d9546558424aeadd42593d35b75fb21f329` |
+| 포터블 Standard | `17eb35a759daef76d8fe9ca7ac69c1d44e8674f5bb1eb1da305414a6fb39b391` |
+
+PowerShell에서 다운로드한 파일의 위치를 열고 `Get-FileHash -LiteralPath .\NoljaTinyEditor-Setup.exe -Algorithm SHA256`을 실행한 뒤 값을 대조할 수 있습니다.
+
+</details>
 
 ---
 
@@ -157,7 +169,9 @@ PC에서 **도구 → Nolja Link**를 열거나 문서 탭을 우클릭해 **휴
 2. 이름으로 검색하거나 종류별로 필터링합니다. 설치 상태와 버전을 확인한 뒤 필요한 팩을 선택해 설치하거나 제거합니다. 설치한 팩을 한꺼번에 갱신하려면 **모두 업데이트**를 선택합니다.
 3. 목록 다운로드에 실패하면 네트워크 연결을 확인합니다. 서명 검증에 실패한 파일은 설치하지 마세요. 팩 폴더에 따로 저장한 파일이 있으면 제거가 중단되므로 개인 파일은 폴더 밖에 보관하세요.
 
-![팩 이름, 종류, 설치 버전과 최신 버전을 보여 주는 팩 관리자](docs/screenshots/v1.2.5/manager.png)
+[![서명 확인이 끝난 v1.2.6 Full의 전체 팩 18개와 설치 버전](docs/screenshots/v1.2.6/manager.png)](docs/screenshots/v1.2.6/README.md#packs)
+
+**도구 팩**을 선택하면 터미널, 통신, Git, Nolja Link의 설치 상태와 버전을 볼 수 있습니다. [도구 팩 네 가지와 Link 1.0.1 확인](docs/screenshots/v1.2.6/README.md#packs) · [Link 화면 38장으로 배우기](docs/link-guide.md)
 
 ### Parquet와 Arrow 사용법
 
